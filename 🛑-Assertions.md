@@ -365,3 +365,20 @@ given(-1)
         .noop()
         .then(isNotNegative());
 ```
+
+# Custom Assertions
+
+You don't have to use predefined assertions. You may implement your own assertion, usually through lambdas. 
+
+```java
+given("a string")
+        .when((str) -> {
+            throw new IllegalStateException();
+        })
+        .then((when) -> {
+            // when is a supplier that supplies the result of when
+
+            // A Junit assertion            
+            assertThrows(IllegalStateException.class, when::get);
+        });
+```
